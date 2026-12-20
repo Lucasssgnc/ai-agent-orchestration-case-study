@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "03 / Provenance, versions and rollback",
+    "subtitle": "Versioned candidate chain · source backup and Git rollback not verified",
+    "output": "provenance-rollback.html",
+    "locale": "en",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "lanes": [
+    {
+      "id": "source",
+      "label": "Editable source"
+    },
+    {
+      "id": "build",
+      "label": "Build and evidence"
+    },
+    {
+      "id": "review",
+      "label": "Candidate review"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery boundary",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "source_tree",
+    "pipeline_run",
+    "toolchain",
+    "exe_pck",
+    "candidate",
+    "reviewer"
+  ],
+  "nodes": [
+    {
+      "id": "source_tree",
+      "lane": "source",
+      "col": 0,
+      "type": "database",
+      "label": "Editable source",
+      "sublabel": "Versioned project snapshot",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "pipeline_run",
+      "lane": "build",
+      "col": 1,
+      "type": "backend",
+      "label": "PowerShell pipeline",
+      "sublabel": "Local invocation",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "toolchain",
+      "lane": "build",
+      "col": 2,
+      "type": "backend",
+      "label": "Blender + Godot",
+      "sublabel": "Import, test and export",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "exe_pck",
+      "lane": "build",
+      "col": 3,
+      "type": "database",
+      "label": "EXE / PCK output",
+      "sublabel": "Working artifacts",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "manifest",
+      "lane": "source",
+      "col": 4,
+      "type": "database",
+      "label": "Version manifest",
+      "sublabel": "Base, changes and hashes",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "candidate",
+      "lane": "review",
+      "col": 4,
+      "type": "database",
+      "label": "Candidate package",
+      "sublabel": "Launcher + reports",
+      "tag": "IMPLEMENTED"
+    },
+    {
+      "id": "reviewer",
+      "lane": "review",
+      "col": 5,
+      "type": "external",
+      "label": "Human disposition",
+      "sublabel": "Review or retain prior",
+      "tag": "HUMAN-SUPERVISED"
+    },
+    {
+      "id": "previous",
+      "lane": "recovery",
+      "col": 3,
+      "type": "database",
+      "label": "Previous package",
+      "sublabel": "Packaged build retained",
+      "tag": "HISTORICALLY VALIDATED"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source_tree",
+      "to": "pipeline_run"
+    },
+    {
+      "from": "pipeline_run",
+      "to": "toolchain"
+    },
+    {
+      "from": "toolchain",
+      "to": "exe_pck"
+    },
+    {
+      "from": "exe_pck",
+      "to": "candidate",
+      "label": "package"
+    },
+    {
+      "from": "source_tree",
+      "to": "manifest",
+      "label": "source identity"
+    },
+    {
+      "from": "exe_pck",
+      "to": "manifest",
+      "label": "SHA-256"
+    },
+    {
+      "from": "manifest",
+      "to": "reviewer",
+      "label": "provenance"
+    },
+    {
+      "from": "candidate",
+      "to": "reviewer",
+      "label": "reviewable build"
+    },
+    {
+      "from": "previous",
+      "to": "reviewer",
+      "label": "prior build available",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Recorded provenance",
+      "items": [
+        "Prior read-only audit reports EXE/PCK hash equality with source outputs.",
+        "Historical build report records import, test and export passes."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Rollback distinction",
+      "items": [
+        "Previous packaged candidate was reported available.",
+        "Source backup: NOT VERIFIED. Git-based source rollback: NOT EVIDENCED."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Not autonomous",
+      "items": [
+        "No automated publication or rollback controller is evidenced."
+      ]
+    }
+  ]
+}

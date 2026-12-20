@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "02 / Generación, pruebas y exportación",
+    "subtitle": "Protecciones del generador y controles locales · validación histórica no repetida aquí",
+    "output": "generation-validation-export.html",
+    "locale": "es",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "lanes": [
+    {
+      "id": "creation",
+      "label": "Creación del proyecto"
+    },
+    {
+      "id": "build",
+      "label": "Preparación y validación"
+    },
+    {
+      "id": "recovery",
+      "label": "Fallo capturado",
+      "variant": "exception"
+    },
+    {
+      "id": "review",
+      "label": "Revisión humana"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "validate",
+    "preflight",
+    "create",
+    "project"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "creation",
+      "col": 0,
+      "type": "external",
+      "label": "Solicitud",
+      "sublabel": "Persona inicia generador"
+    },
+    {
+      "id": "validate",
+      "lane": "creation",
+      "col": 1,
+      "type": "security",
+      "label": "Validar destino",
+      "sublabel": "Nombre, límites, ruta libre"
+    },
+    {
+      "id": "preflight",
+      "lane": "creation",
+      "col": 2,
+      "type": "security",
+      "label": "Lista permitida",
+      "sublabel": "Archivos conocidos"
+    },
+    {
+      "id": "create",
+      "lane": "creation",
+      "col": 3,
+      "type": "backend",
+      "label": "Creación exclusiva",
+      "sublabel": "Registrar rutas propias"
+    },
+    {
+      "id": "project",
+      "lane": "creation",
+      "col": 4,
+      "type": "database",
+      "label": "Nuevo proyecto",
+      "sublabel": "Espacio inicializado"
+    },
+    {
+      "id": "failure",
+      "lane": "recovery",
+      "col": 3,
+      "type": "security",
+      "label": "Excepción capturada",
+      "sublabel": "Durante la creación"
+    },
+    {
+      "id": "cleanup",
+      "lane": "recovery",
+      "col": 4,
+      "type": "backend",
+      "label": "Eliminar rutas propias",
+      "sublabel": "Solo las de este intento"
+    },
+    {
+      "id": "preserve",
+      "lane": "recovery",
+      "col": 5,
+      "type": "database",
+      "label": "Conservar ajenos",
+      "sublabel": "Sin garantía entre procesos"
+    },
+    {
+      "id": "pipeline",
+      "lane": "build",
+      "col": 0,
+      "type": "external",
+      "label": "Iniciar proceso",
+      "sublabel": "Operador, inicio manual"
+    },
+    {
+      "id": "blender",
+      "lane": "build",
+      "col": 1,
+      "type": "backend",
+      "label": "Blender opcional",
+      "sublabel": "Marcador de recursos"
+    },
+    {
+      "id": "import",
+      "lane": "build",
+      "col": 2,
+      "type": "backend",
+      "label": "Importación en Godot",
+      "sublabel": "Importación del motor"
+    },
+    {
+      "id": "tests",
+      "lane": "build",
+      "col": 3,
+      "type": "security",
+      "label": "Pruebas básicas y de inicio",
+      "sublabel": "Códigos de salida y marcadores"
+    },
+    {
+      "id": "export",
+      "lane": "build",
+      "col": 4,
+      "type": "backend",
+      "label": "Exportar para Windows",
+      "sublabel": "EXE + PCK"
+    },
+    {
+      "id": "package",
+      "lane": "build",
+      "col": 5,
+      "type": "security",
+      "label": "Comprobar paquete",
+      "sublabel": "Recursos y hashes"
+    },
+    {
+      "id": "human_review",
+      "lane": "review",
+      "col": 5,
+      "type": "external",
+      "label": "Revisión humana",
+      "sublabel": "Candidato y evidencia"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "validate"
+    },
+    {
+      "from": "validate",
+      "to": "preflight"
+    },
+    {
+      "from": "preflight",
+      "to": "create"
+    },
+    {
+      "from": "create",
+      "to": "project",
+      "label": "correcto"
+    },
+    {
+      "from": "create",
+      "to": "failure",
+      "label": "excepción",
+      "role": "error",
+      "variant": "security"
+    },
+    {
+      "from": "failure",
+      "to": "cleanup",
+      "role": "error"
+    },
+    {
+      "from": "cleanup",
+      "to": "preserve",
+      "role": "error"
+    },
+    {
+      "from": "project",
+      "to": "pipeline",
+      "label": "más tarde lo inicia el operador",
+      "role": "return"
+    },
+    {
+      "from": "pipeline",
+      "to": "blender",
+      "label": "opcional",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "from": "blender",
+      "to": "import",
+      "label": "recursos",
+      "role": "branch"
+    },
+    {
+      "from": "pipeline",
+      "to": "import",
+      "label": "sin paso de recursos"
+    },
+    {
+      "from": "import",
+      "to": "tests"
+    },
+    {
+      "from": "tests",
+      "to": "export",
+      "label": "supera pruebas"
+    },
+    {
+      "from": "export",
+      "to": "package"
+    },
+    {
+      "from": "package",
+      "to": "human_review",
+      "label": "candidato"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Protecciones implementadas",
+      "items": [
+        "Destino libre, lista explícita de archivos y creación exclusiva.",
+        "Ante fallos capturados se eliminan solo las rutas registradas como propias."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Alcance de la validación",
+      "items": [
+        "Las pruebas del generador y del proceso constan en informes históricos.",
+        "Las comprobaciones sin interfaz no prueban calidad visual ni usabilidad."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Límite de recuperación",
+      "items": [
+        "La terminación forzada o un corte eléctrico quedan fuera de la garantía de reversión del generador."
+      ]
+    }
+  ]
+}

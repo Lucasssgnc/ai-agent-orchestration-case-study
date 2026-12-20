@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 / Documented current architecture",
+    "subtitle": "Human-supervised Windows workflow · documentary model, not repository-verified here",
+    "output": "current-architecture.html",
+    "locale": "en",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "human_operator",
+      "type": "external",
+      "label": "Human operator",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Sets scope, invokes and reviews"
+    },
+    {
+      "id": "workspace_guidance",
+      "type": "database",
+      "label": "Workspace guidance",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Instructions + acceptance criteria"
+    },
+    {
+      "id": "coding_assistant",
+      "type": "backend",
+      "label": "Codex / Astra",
+      "tag": "HUMAN-SUPERVISED",
+      "sublabel": "Human-directed coding assistance"
+    },
+    {
+      "id": "powershell",
+      "type": "backend",
+      "label": "PowerShell entry points",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Project and pipeline scripts",
+      "href": "generation-validation-export.html"
+    },
+    {
+      "id": "generator",
+      "type": "backend",
+      "label": "Project generator",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Creates scoped local project"
+    },
+    {
+      "id": "projects",
+      "type": "database",
+      "label": "Project workspaces",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Prototype, template and applications"
+    },
+    {
+      "id": "blender",
+      "type": "backend",
+      "label": "Blender asset step",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Background Python generation"
+    },
+    {
+      "id": "godot",
+      "type": "backend",
+      "label": "Godot toolchain",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Import, tests, export, package checks"
+    },
+    {
+      "id": "evidence_store",
+      "type": "database",
+      "label": "Evidence artifacts",
+      "tag": "IMPLEMENTED",
+      "sublabel": "Logs, markers, manifests, hashes",
+      "href": "provenance-rollback.html"
+    }
+  ],
+  "connections": [
+    {
+      "from": "human_operator",
+      "to": "coding_assistant",
+      "label": "directs + reviews"
+    },
+    {
+      "from": "workspace_guidance",
+      "to": "coding_assistant",
+      "label": "constrains work"
+    },
+    {
+      "from": "human_operator",
+      "to": "powershell",
+      "label": "invokes scripts"
+    },
+    {
+      "from": "powershell",
+      "to": "generator",
+      "label": "creates project"
+    },
+    {
+      "from": "generator",
+      "to": "projects",
+      "label": "writes files"
+    },
+    {
+      "from": "coding_assistant",
+      "to": "projects",
+      "label": "assists edits"
+    },
+    {
+      "from": "powershell",
+      "to": "blender",
+      "label": "optional asset step"
+    },
+    {
+      "from": "powershell",
+      "to": "godot",
+      "label": "runs engine steps"
+    },
+    {
+      "from": "blender",
+      "to": "godot",
+      "label": "provides assets"
+    },
+    {
+      "from": "projects",
+      "to": "godot",
+      "label": "supplies project"
+    },
+    {
+      "from": "godot",
+      "to": "evidence_store",
+      "label": "records results"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "What runs today",
+      "items": [
+        "Local deterministic scripts coordinate Blender and Godot.",
+        "A human selects work and reviews candidate outputs."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Evidence boundary",
+      "items": [
+        "Based on supplied documentation and historical reports.",
+        "Windows source and Codebase Memory graph were unavailable here."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Not a current capability",
+      "items": [
+        "No autonomous multi-agent router or shared agent memory is evidenced."
+      ]
+    }
+  ]
+}

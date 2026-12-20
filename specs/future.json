@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "04 / Proposed multi-agent architecture",
+    "subtitle": "Every component in this diagram is PROPOSED · no autonomous orchestrator exists today",
+    "output": "future-multiagent.html",
+    "locale": "en",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "orchestrator",
+      "type": "backend",
+      "label": "PROPOSED Orchestrator",
+      "tag": "PROPOSED",
+      "sublabel": "Run state, policy, cancellation"
+    },
+    {
+      "id": "planner",
+      "type": "backend",
+      "label": "PROPOSED Planner",
+      "tag": "PROPOSED",
+      "sublabel": "Acceptance contract + task graph"
+    },
+    {
+      "id": "task_dag",
+      "type": "messagebus",
+      "label": "PROPOSED Task DAG",
+      "tag": "PROPOSED",
+      "sublabel": "Dependencies, bounded parallelism"
+    },
+    {
+      "id": "specialists",
+      "type": "backend",
+      "label": "PROPOSED Specialists",
+      "tag": "PROPOSED",
+      "sublabel": "Code, asset and test agents"
+    },
+    {
+      "id": "tool_adapters",
+      "type": "backend",
+      "label": "PROPOSED Tool adapters",
+      "tag": "PROPOSED",
+      "sublabel": "Wrap local tools and capture output"
+    },
+    {
+      "id": "sandbox",
+      "type": "security",
+      "label": "PROPOSED Isolation",
+      "tag": "PROPOSED",
+      "sublabel": "Scoped files and processes"
+    },
+    {
+      "id": "validators",
+      "type": "security",
+      "label": "PROPOSED Validators",
+      "tag": "PROPOSED",
+      "sublabel": "Independent gates"
+    },
+    {
+      "id": "reviewer",
+      "type": "backend",
+      "label": "PROPOSED Reviewer",
+      "tag": "PROPOSED",
+      "sublabel": "Diff, regressions, evidence"
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "PROPOSED Run ledger",
+      "tag": "PROPOSED",
+      "sublabel": "Decisions, artifacts, traces"
+    },
+    {
+      "id": "recovery",
+      "type": "security",
+      "label": "PROPOSED Recovery",
+      "tag": "PROPOSED",
+      "sublabel": "Bounded retry and escalation"
+    },
+    {
+      "id": "human_gate",
+      "type": "security",
+      "label": "PROPOSED Approval gate",
+      "tag": "PROPOSED",
+      "sublabel": "Runtime-enforced human decision"
+    },
+    {
+      "id": "candidate",
+      "type": "database",
+      "label": "PROPOSED Candidate",
+      "tag": "PROPOSED",
+      "sublabel": "Reviewable staged output"
+    }
+  ],
+  "connections": [
+    {
+      "from": "orchestrator",
+      "to": "planner",
+      "label": "starts planning"
+    },
+    {
+      "from": "planner",
+      "to": "task_dag",
+      "label": "defines tasks"
+    },
+    {
+      "from": "task_dag",
+      "to": "specialists",
+      "label": "assigns scope"
+    },
+    {
+      "from": "specialists",
+      "to": "tool_adapters",
+      "label": "requests tools"
+    },
+    {
+      "from": "tool_adapters",
+      "to": "sandbox",
+      "label": "executes within"
+    },
+    {
+      "from": "sandbox",
+      "to": "validators",
+      "label": "returns outputs"
+    },
+    {
+      "from": "validators",
+      "to": "reviewer",
+      "label": "passes evidence"
+    },
+    {
+      "from": "reviewer",
+      "to": "human_gate",
+      "label": "requests decision"
+    },
+    {
+      "from": "human_gate",
+      "to": "candidate",
+      "label": "if approved"
+    },
+    {
+      "from": "orchestrator",
+      "to": "ledger",
+      "label": "records run"
+    },
+    {
+      "from": "validators",
+      "to": "ledger",
+      "label": "records results"
+    },
+    {
+      "from": "validators",
+      "to": "recovery",
+      "label": "on failure"
+    },
+    {
+      "from": "reviewer",
+      "to": "recovery",
+      "label": "changes needed"
+    },
+    {
+      "from": "recovery",
+      "to": "task_dag",
+      "label": "bounded replan",
+      "variant": "dashed"
+    },
+    {
+      "from": "human_gate",
+      "to": "recovery",
+      "label": "if rejected"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Design principle",
+      "items": [
+        "Typed tasks and isolated tool access precede delegation.",
+        "Independent validation precedes review and human approval."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Status",
+      "items": [
+        "All components and relationships shown here are PROPOSED.",
+        "The current Codex/Astra workflow remains human-directed."
+      ]
+    }
+  ]
+}

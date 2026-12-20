@@ -1,0 +1,242 @@
+{
+  "title": "AI Agent Orchestration for Automated Software Development",
+  "version": "public-rc-2026-12-20",
+  "default_locale": "en",
+  "available_locales": [
+    "en",
+    "es"
+  ],
+  "publication_status": "not published",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "ATTRIBUTIONS.md",
+      "bytes": 2344,
+      "sha256": "0299ab055a3957c598b45243e08240389c21d2d0ba4e1d57d1a41be4e9a251d8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4136,
+      "sha256": "8e8a7015c23afc2dd495ff209b08a9b4552c21c837ccf6bcb0e1c2bf286e964f"
+    },
+    {
+      "path": "app.js",
+      "bytes": 1883,
+      "sha256": "008dc671be20d74c979071e50048575872d86f55ce0a2be390f89d72d25c43d6"
+    },
+    {
+      "path": "current-architecture.html",
+      "bytes": 947554,
+      "sha256": "21489ea7d3c9888baabf93ac897cbf9ed66905b1eb15cfc0476f128515c518aa"
+    },
+    {
+      "path": "es/current-architecture.html",
+      "bytes": 951700,
+      "sha256": "f086533600c033dbc771a9ce5ec71306a23811e3f7597fda736e4f9a8cc11851"
+    },
+    {
+      "path": "es/exports/current-architecture.png",
+      "bytes": 229703,
+      "sha256": "582838bec60a57412c8043e3ce5a3f8d7743891277daf5ad3180eb1e1477c969"
+    },
+    {
+      "path": "es/exports/current-architecture.svg",
+      "bytes": 172985,
+      "sha256": "72a2df085c33c0d696add297909ad6cbca73a6afde49c5b35d424c181d0bad2c"
+    },
+    {
+      "path": "es/exports/future-multiagent.png",
+      "bytes": 326547,
+      "sha256": "0b8a203283521862c16219b7e678e22fd258e183a17b96f59122f7762db9c678"
+    },
+    {
+      "path": "es/exports/future-multiagent.svg",
+      "bytes": 180441,
+      "sha256": "dfa3587110f01856474862460e465c4ad507ccddcfb3add2cecfb6d6d697fde7"
+    },
+    {
+      "path": "es/exports/generation-validation-export.png",
+      "bytes": 256460,
+      "sha256": "e581a89b2eb5b637207d013e2cbce312d0cfcd87d0fbadba49b7ad8920492597"
+    },
+    {
+      "path": "es/exports/generation-validation-export.svg",
+      "bytes": 174707,
+      "sha256": "91aac34f788c365bc71a059604c27ce0554b9d1078254fbcd7afc0a0374f7ea6"
+    },
+    {
+      "path": "es/exports/provenance-rollback.png",
+      "bytes": 216213,
+      "sha256": "8823c8417082c0ac9ff8c46a7867791452eabe33e7b13aa04dcbfce55ad069f4"
+    },
+    {
+      "path": "es/exports/provenance-rollback.svg",
+      "bytes": 163845,
+      "sha256": "862270fb98955f1b39b38a4e6588b37ee67a910d9b4411d9a7cf2e0a73dfd9af"
+    },
+    {
+      "path": "es/future-multiagent.html",
+      "bytes": 958769,
+      "sha256": "d1fc2cdf4d31f806963a45151b898ae81a7deee0702d280b8b1068e4b5f0e851"
+    },
+    {
+      "path": "es/generation-validation-export.html",
+      "bytes": 953342,
+      "sha256": "2594d4b46ab1bdffd5577a1ed033c03166713b0b7563f67feec5a248902c7309"
+    },
+    {
+      "path": "es/index.html",
+      "bytes": 15945,
+      "sha256": "cd7d6d656f2b25ed8d80eb67c12aca896a3003b17cfe6f2098c42f995cef399f"
+    },
+    {
+      "path": "es/provenance-rollback.html",
+      "bytes": 942469,
+      "sha256": "90b50bb0ff8b40ceb37ba96380e55128f916f56b6dce429e70d4e0c4a3987738"
+    },
+    {
+      "path": "es/specs/current.json",
+      "bytes": 4235,
+      "sha256": "b0944faaa0ce1d0f9198caa6a5ba7055939f25092c181a703f0f4d91168baff1"
+    },
+    {
+      "path": "es/specs/future.json",
+      "bytes": 4819,
+      "sha256": "2fbafa71f157b99ea23c316be60dbf5906bf50fc7be8415c7b331e4f97ccb9bc"
+    },
+    {
+      "path": "es/specs/generation.json",
+      "bytes": 5777,
+      "sha256": "2bdb0eb226676da4b23e65ea918a75521a178653e38dc1f797953838523f2c8e"
+    },
+    {
+      "path": "es/specs/provenance.json",
+      "bytes": 4297,
+      "sha256": "a811c94c6442877bcfbf86f323537548d7ccbe477900046b4d97592387c1aa15"
+    },
+    {
+      "path": "exports/current-architecture.png",
+      "bytes": 213650,
+      "sha256": "e959f6b90bb3ce2412b776a50b32bfe5fcb63318e9e84e18298f8b27c3a18282"
+    },
+    {
+      "path": "exports/current-architecture.svg",
+      "bytes": 171889,
+      "sha256": "11fd5aef4b2ac85d3e4aa809afecc446e6e9d89203a238af3d1100a1b23d7f87"
+    },
+    {
+      "path": "exports/future-multiagent.png",
+      "bytes": 319847,
+      "sha256": "cfd6473449fbb8e7ffdbf66a5d911569f67628419ed0f4b0fdb7cb4b167e7878"
+    },
+    {
+      "path": "exports/future-multiagent.svg",
+      "bytes": 179980,
+      "sha256": "08a5ebd643a818e5f88fc4d425c4c5fab4c44f694b4362f83f7de3bec42648be"
+    },
+    {
+      "path": "exports/generation-validation-export.png",
+      "bytes": 241572,
+      "sha256": "e01b70233fd91564cf17e21e01bdcc12cf175a790059dda3c6511d63b5f1cc1a"
+    },
+    {
+      "path": "exports/generation-validation-export.svg",
+      "bytes": 174610,
+      "sha256": "2f2e04dfce28e2c54a701ba6db73b364bf15471c9c2d76dc53ff578cb12bd32a"
+    },
+    {
+      "path": "exports/provenance-rollback.png",
+      "bytes": 183841,
+      "sha256": "7087d7144c1da24064fb028c3497ee18fd2926acbae1abe234f0ca49c5f9ae87"
+    },
+    {
+      "path": "exports/provenance-rollback.svg",
+      "bytes": 163389,
+      "sha256": "db24784269a9eaa335b325852cb26559bf2d208dac6264fd78f56cf1d648be31"
+    },
+    {
+      "path": "future-multiagent.html",
+      "bytes": 955285,
+      "sha256": "146e9c8ebb0c26c45809bf23f756c0d50e3def35da097e53473d0393a45b65d5"
+    },
+    {
+      "path": "generation-validation-export.html",
+      "bytes": 950166,
+      "sha256": "d4b3f09ad3e1b3080b904c359efb0490a3257bbc73d960c0439e012fd03eecf8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 14694,
+      "sha256": "5a41288b9f9c30d9ad7dbcb897f0cee4b81681a6d0e1f9375eadcceff570d526"
+    },
+    {
+      "path": "language-switch.css",
+      "bytes": 2197,
+      "sha256": "d8ad5d198bfda4ba9ef13d5f3e7d7a04678f1afd1337423506e04d4b6be85985"
+    },
+    {
+      "path": "language-switch.js",
+      "bytes": 1974,
+      "sha256": "1f1a64e4772e3c0eafcdc294d5e029cca2f1844879d88a884ac83a7c46555f0e"
+    },
+    {
+      "path": "licenses/ARCHIFY-LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/ARCHIFY-LICENSE-MIT",
+      "bytes": 1102,
+      "sha256": "b799ab081703e7821ae5096d2c1abdf14bbdc75e8ea1c4045998c36ed6db9706"
+    },
+    {
+      "path": "licenses/ARCHIFY-NOTICE",
+      "bytes": 1340,
+      "sha256": "4c88357b600f24214bd6d12ee70e37d66a160c6069bba2aec2d35486f6ff1a3a"
+    },
+    {
+      "path": "licenses/ARCHIFY-THIRD_PARTY_NOTICES.md",
+      "bytes": 7376,
+      "sha256": "6595f9485861d8e1f46bdae09bde7288be4f82f3f286e2a41d3f8356d6fdc3b9"
+    },
+    {
+      "path": "licenses/JetBrainsMono-OFL.txt",
+      "bytes": 4398,
+      "sha256": "c1ab7c666206842a02b35b30770dac0d7a10156ed401c9defc3f02a754d89e90"
+    },
+    {
+      "path": "provenance-rollback.html",
+      "bytes": 938946,
+      "sha256": "525256d42c939a79b6ef86ff62f4afa2178e04eeb261371df86d371bb3cc5d47"
+    },
+    {
+      "path": "specs/current.json",
+      "bytes": 4018,
+      "sha256": "f0d54d55ef390974ba93b90c08e4587ccecf46e464040bb4156256d10cdc8667"
+    },
+    {
+      "path": "specs/future.json",
+      "bytes": 4566,
+      "sha256": "22acd733fb3bd31a8dc056fc757856d2b68bf7ad2aad8e574a93cb81bd011f39"
+    },
+    {
+      "path": "specs/generation.json",
+      "bytes": 5576,
+      "sha256": "11d7bddadf63825b16d9ef65e02e6b4b75b6ef0811ab18edbeda9cc66f80eafb"
+    },
+    {
+      "path": "specs/provenance.json",
+      "bytes": 4077,
+      "sha256": "225cb5b3728519dfb51b50ef3aa3ebc454daec49d3bf201288522232d4dd61b7"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 13143,
+      "sha256": "fa2fadccea428fa360969f359d61f60357d08125c957d9bfefc62bfb7518b5de"
+    }
+  ]
+}

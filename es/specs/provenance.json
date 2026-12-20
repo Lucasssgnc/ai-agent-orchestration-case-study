@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "03 / Procedencia, versiones y reversión",
+    "subtitle": "Cadena de versiones del candidato · copia del código y reversión con Git no verificadas",
+    "output": "provenance-rollback.html",
+    "locale": "es",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "lanes": [
+    {
+      "id": "source",
+      "label": "Código editable"
+    },
+    {
+      "id": "build",
+      "label": "Preparación y evidencia"
+    },
+    {
+      "id": "review",
+      "label": "Revisión del candidato"
+    },
+    {
+      "id": "recovery",
+      "label": "Límite de recuperación",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "source_tree",
+    "pipeline_run",
+    "toolchain",
+    "exe_pck",
+    "candidate",
+    "reviewer"
+  ],
+  "nodes": [
+    {
+      "id": "source_tree",
+      "lane": "source",
+      "col": 0,
+      "type": "database",
+      "label": "Código editable",
+      "sublabel": "Instantánea versionada del proyecto",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "pipeline_run",
+      "lane": "build",
+      "col": 1,
+      "type": "backend",
+      "label": "Proceso PowerShell",
+      "sublabel": "Ejecución local",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "toolchain",
+      "lane": "build",
+      "col": 2,
+      "type": "backend",
+      "label": "Blender + Godot",
+      "sublabel": "Importación, pruebas y exportación",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "exe_pck",
+      "lane": "build",
+      "col": 3,
+      "type": "database",
+      "label": "Salida EXE / PCK",
+      "sublabel": "Artefactos de trabajo",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "manifest",
+      "lane": "source",
+      "col": 4,
+      "type": "database",
+      "label": "Manifiesto de versión",
+      "sublabel": "Base, cambios y hashes",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "candidate",
+      "lane": "review",
+      "col": 4,
+      "type": "database",
+      "label": "Paquete candidato",
+      "sublabel": "Lanzador e informes",
+      "tag": "IMPLEMENTADO"
+    },
+    {
+      "id": "reviewer",
+      "lane": "review",
+      "col": 5,
+      "type": "external",
+      "label": "Decisión humana",
+      "sublabel": "Revisar o conservar la versión anterior",
+      "tag": "SUPERVISADO"
+    },
+    {
+      "id": "previous",
+      "lane": "recovery",
+      "col": 3,
+      "type": "database",
+      "label": "Paquete anterior",
+      "sublabel": "Versión empaquetada conservada",
+      "tag": "VALIDADO HISTÓRICAMENTE"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source_tree",
+      "to": "pipeline_run"
+    },
+    {
+      "from": "pipeline_run",
+      "to": "toolchain"
+    },
+    {
+      "from": "toolchain",
+      "to": "exe_pck"
+    },
+    {
+      "from": "exe_pck",
+      "to": "candidate",
+      "label": "empaquetado"
+    },
+    {
+      "from": "source_tree",
+      "to": "manifest",
+      "label": "identidad del origen"
+    },
+    {
+      "from": "exe_pck",
+      "to": "manifest",
+      "label": "SHA-256"
+    },
+    {
+      "from": "manifest",
+      "to": "reviewer",
+      "label": "procedencia"
+    },
+    {
+      "from": "candidate",
+      "to": "reviewer",
+      "label": "versión revisable"
+    },
+    {
+      "from": "previous",
+      "to": "reviewer",
+      "label": "versión anterior disponible",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Procedencia registrada",
+      "items": [
+        "Una revisión anterior de solo lectura informó que los hashes EXE/PCK coincidían con las salidas del origen.",
+        "Un informe histórico registró importación, pruebas y exportación correctas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Tipos de reversión",
+      "items": [
+        "Se informó de la disponibilidad de un candidato empaquetado anterior.",
+        "Copia del código: NO VERIFICADA. Reversión del código con Git: SIN EVIDENCIA."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sin autonomía",
+      "items": [
+        "No hay evidencia de un controlador automático de publicación o reversión."
+      ]
+    }
+  ]
+}

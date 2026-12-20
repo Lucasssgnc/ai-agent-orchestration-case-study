@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 / Arquitectura actual documentada",
+    "subtitle": "Flujo de Windows supervisado por personas · modelo documental sin verificar aquí contra el repositorio",
+    "output": "current-architecture.html",
+    "locale": "es",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "human_operator",
+      "type": "external",
+      "label": "Operador humano",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Define alcance, inicia y revisa"
+    },
+    {
+      "id": "workspace_guidance",
+      "type": "database",
+      "label": "Guía del espacio de trabajo",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Instrucciones y criterios de aceptación"
+    },
+    {
+      "id": "coding_assistant",
+      "type": "backend",
+      "label": "Codex / Astra",
+      "tag": "SUPERVISADO",
+      "sublabel": "Asistencia de código dirigida por personas"
+    },
+    {
+      "id": "powershell",
+      "type": "backend",
+      "label": "Puntos de entrada PowerShell",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Scripts de proyecto y proceso",
+      "href": "generation-validation-export.html"
+    },
+    {
+      "id": "generator",
+      "type": "backend",
+      "label": "Generador de proyectos",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Crea un proyecto local delimitado"
+    },
+    {
+      "id": "projects",
+      "type": "database",
+      "label": "Espacios de proyecto",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Prototipo, plantilla y aplicaciones"
+    },
+    {
+      "id": "blender",
+      "type": "backend",
+      "label": "Paso de recursos Blender",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Generación Python en segundo plano"
+    },
+    {
+      "id": "godot",
+      "type": "backend",
+      "label": "Herramientas Godot",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Importación, pruebas, exportación y comprobación"
+    },
+    {
+      "id": "evidence_store",
+      "type": "database",
+      "label": "Artefactos de evidencia",
+      "tag": "IMPLEMENTADO",
+      "sublabel": "Registros, marcadores, manifiestos y hashes",
+      "href": "provenance-rollback.html"
+    }
+  ],
+  "connections": [
+    {
+      "from": "human_operator",
+      "to": "coding_assistant",
+      "label": "dirige y revisa"
+    },
+    {
+      "from": "workspace_guidance",
+      "to": "coding_assistant",
+      "label": "limita el trabajo"
+    },
+    {
+      "from": "human_operator",
+      "to": "powershell",
+      "label": "inicia scripts"
+    },
+    {
+      "from": "powershell",
+      "to": "generator",
+      "label": "crea proyecto"
+    },
+    {
+      "from": "generator",
+      "to": "projects",
+      "label": "escribe archivos"
+    },
+    {
+      "from": "coding_assistant",
+      "to": "projects",
+      "label": "ayuda a editar"
+    },
+    {
+      "from": "powershell",
+      "to": "blender",
+      "label": "paso opcional de recursos"
+    },
+    {
+      "from": "powershell",
+      "to": "godot",
+      "label": "ejecuta pasos del motor"
+    },
+    {
+      "from": "blender",
+      "to": "godot",
+      "label": "aporta recursos"
+    },
+    {
+      "from": "projects",
+      "to": "godot",
+      "label": "aporta el proyecto"
+    },
+    {
+      "from": "godot",
+      "to": "evidence_store",
+      "label": "registra resultados"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué funciona hoy",
+      "items": [
+        "Scripts locales deterministas coordinan Blender y Godot.",
+        "Una persona selecciona las tareas y revisa los resultados candidatos."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Límite de la evidencia",
+      "items": [
+        "Basado en la documentación proporcionada y en informes históricos.",
+        "El código de Windows y el grafo de Codebase Memory no estaban disponibles aquí."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Capacidad aún inexistente",
+      "items": [
+        "No hay evidencia de un enrutador multiagente autónomo ni de memoria compartida entre agentes."
+      ]
+    }
+  ]
+}

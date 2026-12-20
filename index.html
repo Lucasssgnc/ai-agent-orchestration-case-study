@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="A technical case study of a human-supervised local development pipeline and a proposed multi-agent orchestration architecture.">
+  <title>AI Agent Orchestration for Automated Software Development — Lucas Guinnot Cumplido</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="language-switch.css">
+  <script src="language-switch.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="Case study home"><span class="brand-mark" aria-hidden="true">L</span><span>ENGINEERING SYSTEMS</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav id="section-nav" class="section-nav" aria-label="Case study sections">
+        <a href="#overview">Overview</a><a href="#challenge">Challenge</a><a href="#architecture">Architecture</a><a href="#workflow">Workflow</a><a href="#evidence">Evidence</a><a href="#roadmap">Roadmap</a>
+      </nav>
+      <nav class="portfolio-language-switch" aria-label="Language / Idioma"><a href="index.html?lang=en" data-portfolio-lang="en" lang="en" aria-current="true" hreflang="en" aria-label="English, EN"><span class="flag" aria-hidden="true">🇬🇧</span>EN</a><a href="es/index.html?lang=es" data-portfolio-lang="es" lang="es" hreflang="es" aria-label="Español, ES"><span class="flag" aria-hidden="true">🇪🇸</span>ES</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero section" id="overview">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">AI ENGINEERING <span>·</span> SOFTWARE AUTOMATION <span>·</span> AGENT SYSTEM DESIGN</p>
+          <h1>AI Agent Orchestration <em>for Automated Software Development</em></h1>
+          <p class="hero-intro">A human-supervised development pipeline connecting project generation, Blender, Godot, automated checks, and traceable candidate builds—with a clearly marked roadmap toward multi-agent orchestration.</p>
+          <div class="credit-row"><span>Designed and developed by <strong>Lucas Guinnot Cumplido</strong></span><a href="https://github.com/Lucasssgnc" rel="noopener noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-guinnot-cumplido-0b4263329/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></div>
+          <div class="boundary-note"><span class="boundary-line" aria-hidden="true"></span><p><strong>System boundary.</strong> The current workflow automates local tools, while Codex/Astra work remains directed and reviewed by people. No autonomous multi-agent orchestrator is evidenced. The commercial application used as a case study stays private.</p></div>
+          <div class="hero-actions"><a class="button primary" href="#architecture">Explore architecture <span aria-hidden="true">↗</span></a><a class="button secondary" href="#roadmap">See the proposed system <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of the current tool pipeline and proposed orchestration">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-top"><span class="live-dot"></span> HUMAN-SUPERVISED PIPELINE <span class="visual-index">01 / 04</span></div>
+          <div class="signal-path" aria-hidden="true">
+            <div class="signal-node human"><small>CONTROL</small><strong>Human</strong><span>scope + review</span></div>
+            <div class="signal-link"></div><div class="signal-node"><small>ENTRY</small><strong>PowerShell</strong><span>local scripts</span></div>
+            <div class="signal-link"></div><div class="signal-node tools"><small>TOOLS</small><strong>Blender · Godot</strong><span>build + tests</span></div>
+          </div>
+          <div class="visual-bottom"><span>Evidence in</span><span>logs · manifests · hashes</span></div>
+          <div class="future-line"><span class="future-ring" aria-hidden="true"></span> PROPOSED: autonomous task routing and recovery</div>
+        </div>
+      </div>
+      <div class="hero-footer"><span>SCROLL TO EXPLORE</span><span class="down-arrow" aria-hidden="true">↓</span><span>DOCUMENTARY MODEL · OFFLINE REVIEW</span></div>
+    </section>
+
+    <section class="section block-section" id="challenge">
+      <div class="section-heading"><p class="eyebrow">THE ENGINEERING CHALLENGE</p><h2>Make development work repeatable, inspectable, and safe to review.</h2><p>Asset creation, engine import, testing, export, and candidate packaging involve different tools and failure modes. The project makes those steps explicit, captures evidence, and keeps consequential decisions with a human owner.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01 / AUTOMATION</span><h3>Connect the tools</h3><p>PowerShell entry points coordinate a local generator, Blender asset scripts, and Godot import, checks, and export.</p><span class="pill implemented">IMPLEMENTED</span></article>
+        <article class="feature-card"><span class="feature-number">02 / RELIABILITY</span><h3>Constrain creation</h3><p>The documented generator validates destinations and tracks files it owns so caught failures can clean up conservatively.</p><span class="pill implemented">IMPLEMENTED</span></article>
+        <article class="feature-card"><span class="feature-number">03 / TRACEABILITY</span><h3>Keep evidence with each candidate</h3><p>Logs, exit codes, success markers, manifests, and checksums support later inspection of a build and its source relationship.</p><span class="pill historic">HISTORICALLY VALIDATED</span></article>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture">
+      <div class="section-heading"><p class="eyebrow">CURRENT ARCHITECTURE</p><h2>A deterministic pipeline with people in control.</h2><p>The diagram separates the coding assistant from the executable tool pipeline. Its topology comes from supplied documentation and historical records; the Windows source and Codebase Memory graph were unavailable in this environment.</p></div>
+      <div class="diagram-feature">
+        <div class="diagram-feature-bar"><span><span class="tiny-cyan-dot"></span> INTERACTIVE ARCHIFY VIEWER</span><a href="current-architecture.html">Open full diagram ↗</a></div>
+        <iframe src="current-architecture.html" title="Interactive current architecture diagram" loading="lazy"></iframe>
+      </div>
+      <div class="diagram-links"><a href="exports/current-architecture.svg">Download SVG ↗</a><a href="exports/current-architecture.png">Download PNG ↗</a><span>Native viewer supports search, focus, theme switching and export.</span></div>
+    </section>
+
+    <section class="section workflow-section" id="workflow">
+      <div class="section-heading"><p class="eyebrow">EXPLORE THE SYSTEM</p><h2>Follow the work, the evidence, and the next design stage.</h2><p>Each standalone Archify diagram can be searched and explored independently. The fourth view is an architectural proposal; every component in it is marked PROPOSED.</p></div>
+      <div class="diagram-grid">
+        <article class="diagram-card"><div class="diagram-card-top"><span>02 / WORKFLOW</span><span class="pill historic">HISTORICALLY VALIDATED</span></div><div class="diagram-thumb"><img src="exports/generation-validation-export.svg" alt="Preview of project generation, checks, and Windows export flow"></div><div class="diagram-card-body"><h3>Generate, test &amp; export</h3><p>From destination checks and owned-path cleanup to Blender, Godot, package checks, and human review.</p><a href="generation-validation-export.html">Explore interactive diagram <span aria-hidden="true">↗</span></a></div></article>
+        <article class="diagram-card"><div class="diagram-card-top"><span>03 / PROVENANCE</span><span class="pill mixed">STATUS BY COMPONENT</span></div><div class="diagram-thumb"><img src="exports/provenance-rollback.svg" alt="Preview of source, build artifacts, manifest, candidate and previous package"></div><div class="diagram-card-body"><h3>Version &amp; rollback</h3><p>Candidate hashes and previous packaged builds are documented; source backup and Git rollback remain unverified.</p><a href="provenance-rollback.html">Explore interactive diagram <span aria-hidden="true">↗</span></a></div></article>
+        <article class="diagram-card"><div class="diagram-card-top"><span>04 / ROADMAP</span><span class="pill proposed">ALL PROPOSED</span></div><div class="diagram-thumb"><img src="exports/future-multiagent.svg" alt="Preview of proposed orchestrator, agents, validation, recovery and approval gates"></div><div class="diagram-card-body"><h3>Multi-agent architecture</h3><p>A proposed orchestrator, typed task graph, isolated tool access, independent validation, recovery, and human approval.</p><a href="future-multiagent.html">Explore interactive diagram <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="evidence">
+      <div class="section-heading"><p class="eyebrow">EVIDENCE DISCIPLINE</p><h2>Say exactly what the records support.</h2><p>Use the status controls to inspect claim types. These labels describe the documentary basis of this portfolio, not a new verification of the unavailable Windows source.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filter evidence status"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All claims</button><button type="button" class="filter-button" data-filter="implemented" aria-pressed="false">Implemented</button><button type="button" class="filter-button" data-filter="historic" aria-pressed="false">Historically validated</button><button type="button" class="filter-button" data-filter="unverified" aria-pressed="false">Not verified</button><button type="button" class="filter-button" data-filter="proposed" aria-pressed="false">Proposed</button></div>
+      <div class="evidence-grid" id="evidence-grid">
+        <article class="evidence-card" data-status="implemented"><span class="pill implemented">IMPLEMENTED</span><h3>Local development scripts</h3><p>Project generation and PowerShell tool entry points are described in the supplied technical documentation.</p></article>
+        <article class="evidence-card" data-status="implemented"><span class="pill implemented">IMPLEMENTED</span><h3>Human-directed assistance</h3><p>Codex/Astra supports scoped coding work. Human operators choose tasks and review results.</p></article>
+        <article class="evidence-card" data-status="historic"><span class="pill historic">HISTORICALLY VALIDATED</span><h3>Generator and build gates</h3><p>Earlier records report rollback tests, import, startup checks, export, exit codes, and package validation. None were rerun for this package.</p></article>
+        <article class="evidence-card" data-status="historic"><span class="pill historic">HISTORICALLY VALIDATED</span><h3>Candidate hash matching</h3><p>A prior read-only review reported that a versioned EXE/PCK pair matched canonical source outputs by SHA-256.</p></article>
+        <article class="evidence-card" data-status="unverified"><span class="pill unverified">NOT VERIFIED</span><h3>Source backup and Git rollback</h3><p>A cited source backup was not found. No Git-based rollback for the canonical source is evidenced in the reviewed records.</p></article>
+        <article class="evidence-card" data-status="unverified"><span class="pill unverified">NOT VERIFIED</span><h3>Current Windows runtime</h3><p>The original Windows code, a current end-to-end rerun, and a visual playtest were unavailable in this environment.</p></article>
+        <article class="evidence-card" data-status="proposed"><span class="pill proposed">PROPOSED</span><h3>Autonomous orchestration</h3><p>Planner, task DAG, specialist agents, tool adapters, shared ledger, and bounded recovery form a future design.</p></article>
+        <article class="evidence-card" data-status="proposed"><span class="pill proposed">PROPOSED</span><h3>Runtime approval gate</h3><p>Human review exists as a working practice. A system-enforced approval gate is proposed, not deployed.</p></article>
+      </div>
+      <p class="evidence-note">Documentary basis: the supplied architecture, project-generation, build-and-rollback, multi-agent roadmap, and Archify specification files. Public diagrams omit local paths, private code, commercial assets, scenes, builds, and game imagery. No Codebase Memory verification is claimed.</p>
+    </section>
+
+    <section class="section roadmap-section" id="roadmap"><div class="roadmap-layout"><div><p class="eyebrow">FUTURE DESIGN / PROPOSED</p><h2>Move toward autonomy only after the control boundaries are reliable.</h2><p>The design sequence starts with typed task contracts and isolated tool access, then independent validation, a run ledger, bounded recovery, and explicit human approval. Agent task decomposition follows those foundations.</p><a class="button primary" href="future-multiagent.html">Explore proposed architecture <span aria-hidden="true">↗</span></a></div><ol class="roadmap-list"><li><span>01</span><div><strong>Typed tasks and tool adapters</strong><small>Capture inputs, outputs, timeouts, and exit states.</small></div></li><li><span>02</span><div><strong>Isolation and independent gates</strong><small>Limit file and process scope; verify outputs separately.</small></div></li><li><span>03</span><div><strong>Ledger and bounded recovery</strong><small>Trace decisions and retry within explicit limits.</small></div></li><li><span>04</span><div><strong>Human-approved candidates</strong><small>Make consequential transitions reviewable.</small></div></li></ol></div></section>
+  </main>
+  <footer class="site-footer"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">L</span><span>ENGINEERING SYSTEMS</span></a><p>AI Agent Orchestration for Automated Software Development</p></div><div><span>Offline bilingual review · 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07111d">
+  <meta name="description" content="Caso de estudio técnico de un proceso local supervisado por personas y una arquitectura multiagente propuesta.">
+  <title>Orquestación de agentes de IA para el desarrollo automatizado de software — Lucas Guinnot Cumplido</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../language-switch.css">
+  <script src="../language-switch.js"></script>
+  <script defer src="../app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al caso de estudio</a>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview" aria-label="Inicio del caso de estudio"><span class="brand-mark" aria-hidden="true">L</span><span>SISTEMAS DE INGENIERÍA</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-nav" aria-label="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav id="section-nav" class="section-nav" aria-label="Secciones del caso de estudio">
+        <a href="#overview">Resumen</a><a href="#challenge">Reto</a><a href="#architecture">Arquitectura</a><a href="#workflow">Proceso</a><a href="#evidence">Evidencia</a><a href="#roadmap">Futuro</a>
+      </nav>
+      <nav class="portfolio-language-switch" aria-label="Idioma / Language"><a href="../index.html?lang=en" data-portfolio-lang="en" lang="en" hreflang="en" aria-label="English, EN"><span class="flag" aria-hidden="true">🇬🇧</span>EN</a><a href="index.html?lang=es" data-portfolio-lang="es" lang="es" aria-current="true" hreflang="es" aria-label="Español, ES"><span class="flag" aria-hidden="true">🇪🇸</span>ES</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero section" id="overview">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">INGENIERÍA DE IA <span>·</span> AUTOMATIZACIÓN DE SOFTWARE <span>·</span> DISEÑO DE SISTEMAS DE AGENTES</p>
+          <h1>Orquestación de agentes de IA <em>para el desarrollo automatizado de software</em></h1>
+          <p class="hero-intro">Un proceso de desarrollo supervisado por personas que conecta la generación de proyectos, Blender, Godot, comprobaciones automáticas y versiones candidatas trazables, con una evolución multiagente claramente identificada como propuesta.</p>
+          <div class="credit-row"><span>Diseñado y desarrollado por <strong>Lucas Guinnot Cumplido</strong></span><a href="https://github.com/Lucasssgnc" rel="noopener noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/lucas-guinnot-cumplido-0b4263329/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></div>
+          <div class="boundary-note"><span class="boundary-line" aria-hidden="true"></span><p><strong>Límite del sistema.</strong> El proceso actual automatiza herramientas locales, mientras que el trabajo de Codex/Astra sigue dirigido y revisado por personas. No hay evidencia de un orquestador multiagente autónomo. La aplicación comercial utilizada como caso de estudio permanece privada.</p></div>
+          <div class="hero-actions"><a class="button primary" href="#architecture">Explorar arquitectura <span aria-hidden="true">↗</span></a><a class="button secondary" href="#roadmap">Ver el sistema propuesto <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustración del proceso actual y la orquestación propuesta">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-top"><span class="live-dot"></span> PROCESO SUPERVISADO POR PERSONAS <span class="visual-index">01 / 04</span></div>
+          <div class="signal-path" aria-hidden="true">
+            <div class="signal-node human"><small>CONTROL</small><strong>Alcance y revisión</strong><span>bajo control humano</span></div>
+            <div class="signal-link"></div><div class="signal-node"><small>ENTRADA</small><strong>PowerShell</strong><span>scripts locales</span></div>
+            <div class="signal-link"></div><div class="signal-node tools"><small>HERRAMIENTAS</small><strong>Blender · Godot</strong><span>generación y pruebas</span></div>
+          </div>
+          <div class="visual-bottom"><span>Evidencia en</span><span>registros · manifiestos · hashes</span></div>
+          <div class="future-line"><span class="future-ring" aria-hidden="true"></span> PROPUESTO: asignación autónoma y recuperación</div>
+        </div>
+      </div>
+      <div class="hero-footer"><span>DESPLÁZATE PARA EXPLORAR</span><span class="down-arrow" aria-hidden="true">↓</span><span>MODELO DOCUMENTAL · REVISIÓN SIN CONEXIÓN</span></div>
+    </section>
+
+    <section class="section block-section" id="challenge">
+      <div class="section-heading"><p class="eyebrow">EL RETO DE INGENIERÍA</p><h2>Hacer que el desarrollo sea repetible, inspeccionable y seguro de revisar.</h2><p>La creación de recursos, la importación en el motor, las pruebas, la exportación y el empaquetado implican herramientas y fallos distintos. El proyecto explicita esos pasos, conserva evidencia y deja las decisiones importantes en manos de una persona.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01 / AUTOMATIZACIÓN</span><h3>Conectar las herramientas</h3><p>Los puntos de entrada PowerShell coordinan un generador local, scripts de recursos Blender y la importación, las pruebas y la exportación en Godot.</p><span class="pill implemented">IMPLEMENTADO</span></article>
+        <article class="feature-card"><span class="feature-number">02 / FIABILIDAD</span><h3>Delimitar la creación</h3><p>El generador documentado valida el destino y registra los archivos que crea. Si detecta un fallo, retira con cautela solo los archivos propios.</p><span class="pill implemented">IMPLEMENTADO</span></article>
+        <article class="feature-card"><span class="feature-number">03 / TRAZABILIDAD</span><h3>Conservar evidencia de cada candidato</h3><p>Los registros, códigos de salida, marcadores de éxito, manifiestos y sumas de comprobación permiten inspeccionar después una versión y su relación con el código de origen.</p><span class="pill historic">VALIDADO HISTÓRICAMENTE</span></article>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture">
+      <div class="section-heading"><p class="eyebrow">ARQUITECTURA ACTUAL</p><h2>Un proceso determinista bajo control humano.</h2><p>El diagrama separa al asistente de programación del proceso ejecutable. Su estructura procede de la documentación y los registros históricos facilitados; el código de Windows y el grafo de Codebase Memory no estaban disponibles en este entorno.</p></div>
+      <div class="diagram-feature">
+        <div class="diagram-feature-bar"><span><span class="tiny-cyan-dot"></span> VISOR INTERACTIVO DE ARCHIFY</span><a href="current-architecture.html">Abrir diagrama completo ↗</a></div>
+        <iframe src="current-architecture.html" title="Diagrama interactivo de la arquitectura actual" loading="lazy"></iframe>
+      </div>
+      <div class="diagram-links"><a href="exports/current-architecture.svg">Descargar SVG ↗</a><a href="exports/current-architecture.png">Descargar PNG ↗</a><span>El visor permite buscar, enfocar, cambiar el tema y exportar.</span></div>
+    </section>
+
+    <section class="section workflow-section" id="workflow">
+      <div class="section-heading"><p class="eyebrow">EXPLORAR EL SISTEMA</p><h2>Seguir el trabajo, la evidencia y la siguiente etapa de diseño.</h2><p>Cada diagrama Archify puede buscarse y explorarse por separado. La cuarta vista es una propuesta de arquitectura; todos sus componentes están marcados como PROPUESTOS (PROPOSED).</p></div>
+      <div class="diagram-grid">
+        <article class="diagram-card"><div class="diagram-card-top"><span>02 / PROCESO</span><span class="pill historic">VALIDADO HISTÓRICAMENTE</span></div><div class="diagram-thumb"><img src="exports/generation-validation-export.svg" alt="Vista previa de generación de proyectos, pruebas y exportación para Windows"></div><div class="diagram-card-body"><h3>Generar, probar y exportar</h3><p>Desde la validación del destino y la limpieza de rutas propias hasta Blender, Godot, la comprobación del paquete y la revisión humana.</p><a href="generation-validation-export.html">Explorar diagrama interactivo <span aria-hidden="true">↗</span></a></div></article>
+        <article class="diagram-card"><div class="diagram-card-top"><span>03 / PROCEDENCIA</span><span class="pill mixed">ESTADO POR COMPONENTE</span></div><div class="diagram-thumb"><img src="exports/provenance-rollback.svg" alt="Vista previa del código, artefactos, manifiesto, candidato y paquete anterior"></div><div class="diagram-card-body"><h3>Versiones y reversión</h3><p>Los hashes de los candidatos y las versiones empaquetadas anteriores están documentados; la copia del código y la reversión mediante Git siguen sin verificarse.</p><a href="provenance-rollback.html">Explorar diagrama interactivo <span aria-hidden="true">↗</span></a></div></article>
+        <article class="diagram-card"><div class="diagram-card-top"><span>04 / PROPUESTA</span><span class="pill proposed">TODO PROPUESTO</span></div><div class="diagram-thumb"><img src="exports/future-multiagent.svg" alt="Vista previa del orquestador propuesto, agentes, validación, recuperación y aprobación"></div><div class="diagram-card-body"><h3>Arquitectura multiagente</h3><p>Un orquestador propuesto, un grafo de tareas tipadas, acceso aislado a herramientas, validación independiente, recuperación y aprobación humana.</p><a href="future-multiagent.html">Explorar diagrama interactivo <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="evidence">
+      <div class="section-heading"><p class="eyebrow">RIGOR DE LA EVIDENCIA</p><h2>Afirmar exactamente lo que respaldan los registros.</h2><p>Utiliza los filtros de estado para examinar las afirmaciones. Estas etiquetas describen la base documental del portfolio; no constituyen una nueva verificación del código de Windows, que no estaba disponible.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filtrar por estado de la evidencia"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter-button" data-filter="implemented" aria-pressed="false">Implementado</button><button type="button" class="filter-button" data-filter="historic" aria-pressed="false">Validado históricamente</button><button type="button" class="filter-button" data-filter="unverified" aria-pressed="false">No verificado</button><button type="button" class="filter-button" data-filter="proposed" aria-pressed="false">Propuesto</button></div>
+      <div class="evidence-grid" id="evidence-grid">
+        <article class="evidence-card" data-status="implemented"><span class="pill implemented">IMPLEMENTADO</span><h3>Scripts locales de desarrollo</h3><p>La documentación técnica facilitada describe la generación de proyectos y los puntos de entrada PowerShell.</p></article>
+        <article class="evidence-card" data-status="implemented"><span class="pill implemented">IMPLEMENTADO</span><h3>Asistencia dirigida por personas</h3><p>Codex/Astra ayuda en tareas de programación delimitadas. Las personas eligen las tareas y revisan los resultados.</p></article>
+        <article class="evidence-card" data-status="historic"><span class="pill historic">VALIDADO HISTÓRICAMENTE</span><h3>Controles de generación y exportación</h3><p>Los registros anteriores informan de pruebas de reversión, importación, arranque, exportación, códigos de salida y validación del paquete. Nada de ello se repitió para esta entrega.</p></article>
+        <article class="evidence-card" data-status="historic"><span class="pill historic">VALIDADO HISTÓRICAMENTE</span><h3>Coincidencia de hashes del candidato</h3><p>Una revisión anterior de solo lectura informó de que un par EXE/PCK versionado coincidía por SHA-256 con las salidas del origen canónico.</p></article>
+        <article class="evidence-card" data-status="unverified"><span class="pill unverified">NO VERIFICADO</span><h3>Copia del código y reversión con Git</h3><p>No se localizó la copia de seguridad del código mencionada. Los registros revisados tampoco acreditan la reversión del origen canónico mediante Git.</p></article>
+        <article class="evidence-card" data-status="unverified"><span class="pill unverified">NO VERIFICADO</span><h3>Ejecución actual en Windows</h3><p>En este entorno no estaban disponibles el código original de Windows, una nueva ejecución completa ni una prueba visual del juego.</p></article>
+        <article class="evidence-card" data-status="proposed"><span class="pill proposed">PROPUESTO</span><h3>Orquestación autónoma</h3><p>El planificador, el DAG de tareas, los agentes especializados, los adaptadores, el registro compartido y la recuperación acotada forman parte de un diseño futuro.</p></article>
+        <article class="evidence-card" data-status="proposed"><span class="pill proposed">PROPUESTO</span><h3>Control de aprobación en ejecución</h3><p>La revisión humana existe como práctica de trabajo. El control de aprobación exigido por el sistema es una propuesta y no se ha desplegado.</p></article>
+      </div>
+      <p class="evidence-note">Base documental: los archivos facilitados de arquitectura, generación de proyectos, versiones y reversión, propuesta multiagente y especificación de Archify. Los diagramas públicos omiten rutas locales, código privado, recursos comerciales, escenas, versiones ejecutables e imágenes del juego. No se afirma ninguna verificación con Codebase Memory.</p>
+    </section>
+
+    <section class="section roadmap-section" id="roadmap"><div class="roadmap-layout"><div><p class="eyebrow">DISEÑO FUTURO / PROPUESTO</p><h2>Avanzar hacia la autonomía cuando los límites de control sean fiables.</h2><p>La secuencia de diseño empieza con contratos para tareas tipadas y acceso aislado a herramientas; después incorpora validación independiente, registro de ejecuciones, recuperación acotada y aprobación humana explícita. La división de tareas entre agentes se apoya en esas bases.</p><a class="button primary" href="future-multiagent.html">Explorar arquitectura propuesta <span aria-hidden="true">↗</span></a></div><ol class="roadmap-list"><li><span>01</span><div><strong>Tareas tipadas y adaptadores</strong><small>Registrar entradas, salidas, tiempos límite y estados finales.</small></div></li><li><span>02</span><div><strong>Aislamiento y controles independientes</strong><small>Limitar el alcance de archivos y procesos; verificar las salidas por separado.</small></div></li><li><span>03</span><div><strong>Registro y recuperación acotada</strong><small>Trazar decisiones y reintentar dentro de límites explícitos.</small></div></li><li><span>04</span><div><strong>Candidatos aprobados por personas</strong><small>Permitir la revisión de las transiciones importantes.</small></div></li></ol></div></section>
+  </main>
+  <footer class="site-footer"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">L</span><span>SISTEMAS DE INGENIERÍA</span></a><p>Orquestación de agentes de IA para el desarrollo automatizado de software</p></div><div><span>Revisión bilingüe sin conexión · 2026</span><a href="#top">Volver arriba ↑</a></div></footer>
+</body>
+</html>

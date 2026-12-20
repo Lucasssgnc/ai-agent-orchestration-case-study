@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "04 / Arquitectura multiagente propuesta",
+    "subtitle": "Todos los componentes son PROPUESTOS (PROPOSED) · hoy no existe un orquestador autónomo",
+    "output": "future-multiagent.html",
+    "locale": "es",
+    "visual_preset": "blueprint",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "parentHref": "index.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "orchestrator",
+      "type": "backend",
+      "label": "PROPUESTO Orquestador",
+      "tag": "PROPUESTO",
+      "sublabel": "Estado de ejecución, políticas y cancelación"
+    },
+    {
+      "id": "planner",
+      "type": "backend",
+      "label": "PROPUESTO Planificador",
+      "tag": "PROPUESTO",
+      "sublabel": "Contrato de aceptación y grafo de tareas"
+    },
+    {
+      "id": "task_dag",
+      "type": "messagebus",
+      "label": "PROPUESTO DAG de tareas",
+      "tag": "PROPUESTO",
+      "sublabel": "Dependencias y paralelismo acotado"
+    },
+    {
+      "id": "specialists",
+      "type": "backend",
+      "label": "PROPUESTOS Especialistas",
+      "tag": "PROPUESTO",
+      "sublabel": "Agentes de código, recursos y pruebas"
+    },
+    {
+      "id": "tool_adapters",
+      "type": "backend",
+      "label": "PROPUESTOS Adaptadores",
+      "tag": "PROPUESTO",
+      "sublabel": "Integran herramientas locales y capturan salidas"
+    },
+    {
+      "id": "sandbox",
+      "type": "security",
+      "label": "PROPUESTO Aislamiento",
+      "tag": "PROPUESTO",
+      "sublabel": "Archivos y procesos delimitados"
+    },
+    {
+      "id": "validators",
+      "type": "security",
+      "label": "PROPUESTOS Validadores",
+      "tag": "PROPUESTO",
+      "sublabel": "Controles independientes"
+    },
+    {
+      "id": "reviewer",
+      "type": "backend",
+      "label": "PROPUESTO Revisor",
+      "tag": "PROPUESTO",
+      "sublabel": "Diferencias, regresiones y evidencia"
+    },
+    {
+      "id": "ledger",
+      "type": "database",
+      "label": "PROPUESTO Registro",
+      "tag": "PROPUESTO",
+      "sublabel": "Decisiones, artefactos y trazas"
+    },
+    {
+      "id": "recovery",
+      "type": "security",
+      "label": "PROPUESTA Recuperación",
+      "tag": "PROPUESTO",
+      "sublabel": "Reintentos acotados y escalado"
+    },
+    {
+      "id": "human_gate",
+      "type": "security",
+      "label": "PROPUESTA Aprobación",
+      "tag": "PROPUESTO",
+      "sublabel": "Decisión humana exigida en ejecución"
+    },
+    {
+      "id": "candidate",
+      "type": "database",
+      "label": "PROPUESTO Candidato",
+      "tag": "PROPUESTO",
+      "sublabel": "Resultado preparado para revisión"
+    }
+  ],
+  "connections": [
+    {
+      "from": "orchestrator",
+      "to": "planner",
+      "label": "inicia planificación"
+    },
+    {
+      "from": "planner",
+      "to": "task_dag",
+      "label": "define tareas"
+    },
+    {
+      "from": "task_dag",
+      "to": "specialists",
+      "label": "asigna alcance"
+    },
+    {
+      "from": "specialists",
+      "to": "tool_adapters",
+      "label": "solicita herramientas"
+    },
+    {
+      "from": "tool_adapters",
+      "to": "sandbox",
+      "label": "ejecuta dentro"
+    },
+    {
+      "from": "sandbox",
+      "to": "validators",
+      "label": "devuelve resultados"
+    },
+    {
+      "from": "validators",
+      "to": "reviewer",
+      "label": "entrega evidencia"
+    },
+    {
+      "from": "reviewer",
+      "to": "human_gate",
+      "label": "solicita decisión"
+    },
+    {
+      "from": "human_gate",
+      "to": "candidate",
+      "label": "si se aprueba"
+    },
+    {
+      "from": "orchestrator",
+      "to": "ledger",
+      "label": "registra ejecución"
+    },
+    {
+      "from": "validators",
+      "to": "ledger",
+      "label": "registra resultados"
+    },
+    {
+      "from": "validators",
+      "to": "recovery",
+      "label": "si falla"
+    },
+    {
+      "from": "reviewer",
+      "to": "recovery",
+      "label": "requiere cambios"
+    },
+    {
+      "from": "recovery",
+      "to": "task_dag",
+      "label": "replanificación acotada",
+      "variant": "dashed"
+    },
+    {
+      "from": "human_gate",
+      "to": "recovery",
+      "label": "si se rechaza"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Principio de diseño",
+      "items": [
+        "Las tareas tipadas y el acceso aislado a herramientas preceden a la delegación.",
+        "La validación independiente precede a la revisión y aprobación humanas."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Estado",
+      "items": [
+        "Todos los componentes y relaciones de este diagrama son PROPUESTOS (PROPOSED).",
+        "El trabajo actual con Codex/Astra sigue dirigido por personas."
+      ]
+    }
+  ]
+}
