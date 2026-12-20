@@ -4,7 +4,7 @@ A bilingual AI Engineering portfolio case study about a local software developme
 
 **Explore the website on GitHub Pages:** [English](https://lucasssgnc.github.io/ai-agent-orchestration-case-study/) · [Español](https://lucasssgnc.github.io/ai-agent-orchestration-case-study/es/)
 
-> The links above target the planned GitHub Pages project site. This release candidate is prepared for later publication; the site is not live yet.
+> This site is published through GitHub Pages from the `main` branch and repository root. The links above open the live website.
 
 ## What the case study shows
 

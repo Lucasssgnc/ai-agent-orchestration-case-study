@@ -6,7 +6,7 @@
     "en",
     "es"
   ],
-  "publication_status": "not published",
+  "publication_status": "published",
   "files": [
     {
       "path": ".nojekyll",
@@ -20,8 +20,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4136,
-      "sha256": "8e8a7015c23afc2dd495ff209b08a9b4552c21c837ccf6bcb0e1c2bf286e964f"
+      "bytes": 4117,
+      "sha256": "df988195c3da99364a76d272e4481a1ce7ed046c93553d6989143e0ae0cb67f1"
     },
     {
       "path": "app.js",
@@ -90,8 +90,8 @@
     },
     {
       "path": "es/index.html",
-      "bytes": 15945,
-      "sha256": "cd7d6d656f2b25ed8d80eb67c12aca896a3003b17cfe6f2098c42f995cef399f"
+      "bytes": 15932,
+      "sha256": "fdbfaf71d668c277bd1b1bfedc7339ab445f7ff7124b3df57282f8c2d2268708"
     },
     {
       "path": "es/provenance-rollback.html",
@@ -170,8 +170,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 14694,
-      "sha256": "5a41288b9f9c30d9ad7dbcb897f0cee4b81681a6d0e1f9375eadcceff570d526"
+      "bytes": 14692,
+      "sha256": "4dc8283609edde443196fb82cee1de392f0561cac2eba6250e5c528f67e45af4"
     },
     {
       "path": "language-switch.css",
